@@ -216,6 +216,35 @@
                 <configuration>
                     <skip>true</skip>
                 </configuration>
+                <executions>
+                    <!-- The plugins run on Jira 8.13-8.20 with Java 8: fail the build if any dependency
+                         that ends up in them is built for a newer Java. Not skipped like the rest. -->
+                    <execution>
+                        <id>enforce-java8-bytecode</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <skip>false</skip>
+                            <rules>
+                                <enforceBytecodeVersion>
+                                    <maxJdkVersion>1.8</maxJdkVersion>
+                                    <ignoredScopes>
+                                        <ignoredScope>test</ignoredScope>
+                                    </ignoredScopes>
+                                </enforceBytecodeVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>extra-enforcer-rules</artifactId>
+                        <version>1.13.0</version>
+                    </dependency>
+                </dependencies>
             </plugin>
 
             <plugin>
