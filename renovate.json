@@ -10,9 +10,9 @@
       "allowedVersions": "<8.14"
     },
     {
-      "description": "Jackson comes from Jira 8.x at runtime",
+      "description": "Jackson comes from Jira at runtime: 2.10.4 in Jira 8.13",
       "matchPackageNames": ["/^com\\.fasterxml\\.jackson\\./"],
-      "allowedVersions": "<2.11"
+      "allowedVersions": "<=2.10.4"
     },
     {
       "description": "slf4j comes from Jira 8.x at runtime",
@@ -33,6 +33,11 @@
       "description": "Stay on gmavenplus 1.x; newer majors are updated by hand",
       "matchPackageNames": ["org.codehaus.gmavenplus:gmavenplus-plugin"],
       "allowedVersions": "<2"
+    },
+    {
+      "description": "components-registry-service-client brings feign modules 12.x: keep feign-core on 12.x",
+      "matchPackageNames": ["io.github.openfeign:feign-core"],
+      "allowedVersions": "<13"
     }
   ]
 }
