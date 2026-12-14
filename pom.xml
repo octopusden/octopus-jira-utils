@@ -218,7 +218,9 @@
                 </configuration>
                 <executions>
                     <!-- The plugins run on Jira 8.13-8.20 with Java 8: fail the build if any dependency
-                         that ends up in them is built for a newer Java. Not skipped like the rest. -->
+                         is built for a newer Java. All scopes are checked: a direct test dependency can win
+                         mediation over the same library reaching the plugins in compile scope, so leaving
+                         test out could hide it. Not skipped like the rest. -->
                     <execution>
                         <id>enforce-java8-bytecode</id>
                         <phase>compile</phase>
@@ -230,9 +232,6 @@
                             <rules>
                                 <enforceBytecodeVersion>
                                     <maxJdkVersion>1.8</maxJdkVersion>
-                                    <ignoredScopes>
-                                        <ignoredScope>test</ignoredScope>
-                                    </ignoredScopes>
                                 </enforceBytecodeVersion>
                             </rules>
                         </configuration>
