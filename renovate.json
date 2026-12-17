@@ -39,5 +39,8 @@
       "matchPackageNames": ["io.github.openfeign:feign-core"],
       "allowedVersions": "<13"
     }
-  ]
+  ],
+  "major": {
+    "dependencyDashboardApproval": true
+  }
 }
